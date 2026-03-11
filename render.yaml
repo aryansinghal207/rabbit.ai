@@ -1,0 +1,22 @@
+# Render service definitions for infrastructure-as-code
+#
+# This manifest configures a web service for the FastAPI backend and
+# can be used with `render deploy` if you install the Render CLI, or
+# simply serve as documentation of required settings.
+
+services:
+  - type: web_service
+    name: rabbit-ai-backend
+    env: python
+    region: iad
+    plan: free
+    branch: main
+    buildCommand: "pip install -r backend/requirements.txt"
+    startCommand: "uvicorn app.main:app --host 0.0.0.0 --port 8000"
+    # if you prefer Docker build, comment out env/buildCommand/startCommand
+    # and uncomment the following lines:
+    # env: docker
+    # dockerfilePath: backend/Dockerfile
+    
+    # set environment variables via the dashboard after creation:
+    # LLM_API_KEY, SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASSWORD
